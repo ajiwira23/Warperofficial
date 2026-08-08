@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARPER OFFICIAL - Pusat Produk Hobi, Mainan, Koleksi & Voucher Game</title>
+<meta name="description" content="WARPER OFFICIAL - Toko online produk hobi, mainan, koleksi, aksesoris, dan voucher game digital.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#beranda" class="logo">WARPER <span>OFFICIAL</span></a>
+
+    <!-- Menu navigasi (desktop) -->
+    <nav class="nav-menu" id="navMenu">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#voucher">Voucher Game</a>
+      <a href="#tentang">Tentang Kami</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Tombol pencarian -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari produk...">
+        <button id="searchBtn" aria-label="Cari">🔍</button>
+      </div>
+
+      <!-- Tombol keranjang -->
+      <button id="cartBtn" class="cart-btn" aria-label="Keranjang">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </button>
+
+      <!-- Tombol menu hamburger (mobile) -->
+      <button id="hamburgerBtn" class="hamburger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#beranda">Beranda</a>
+    <a href="#produk">Produk</a>
+    <a href="#voucher">Voucher Game</a>
+    <a href="#tentang">Tentang Kami</a>
+  </nav>
+</header>
+
+<!-- =========================================================
+     HERO SECTION
+========================================================= -->
+<section class="hero" id="beranda">
+  <div class="hero-content">
+    <h1>WARPER <span>OFFICIAL</span></h1>
+    <p class="hero-tagline">Temukan produk hobi, mainan, koleksi, dan voucher game favoritmu.</p>
+    <a href="#produk" class="btn btn-primary">Belanja Sekarang</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     KATEGORI + FILTER + SEARCH
+========================================================= -->
+<section class="section" id="produk">
+  <div class="container">
+    <h2 class="section-title">Produk Kami</h2>
+
+    <!-- Filter kategori -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="semua">Semua</button>
+      <button class="filter-btn" data-filter="hobi">Produk Hobi</button>
+      <button class="filter-btn" data-filter="mainan">Mainan</button>
+      <button class="filter-btn" data-filter="koleksi">Koleksi</button>
+      <button class="filter-btn" data-filter="aksesoris">Aksesoris</button>
+      <button class="filter-btn" data-filter="voucher">Voucher Game</button>
+      <button class="filter-btn" data-filter="digital">Produk Digital</button>
+    </div>
+
+    <!-- Sorting -->
+    <div class="sort-bar">
+      <label for="sortSelect">Urutkan:</label>
+      <select id="sortSelect">
+        <option value="terbaru">Produk Terbaru</option>
+        <option value="termurah">Harga Terendah</option>
+        <option value="termahal">Harga Tertinggi</option>
+        <option value="az">Nama A-Z</option>
+      </select>
+    </div>
+
+    <!-- Grid produk (diisi otomatis oleh script.js) -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <p id="emptyState" class="empty-state" style="display:none;">Produk tidak ditemukan.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     VOUCHER GAME (highlight khusus)
+========================================================= -->
+<section class="section section-alt" id="voucher">
+  <div class="container">
+    <h2 class="section-title">Voucher Game Populer</h2>
+    <div class="product-grid" id="voucherGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TENTANG KAMI
+========================================================= -->
+<section class="section" id="tentang">
+  <div class="container">
+    <h2 class="section-title">Tentang Kami</h2>
+    <p class="about-text">
+      WARPER OFFICIAL adalah toko online yang menyediakan berbagai macam produk hobi, mainan,
+      koleksi, aksesoris, dan voucher game digital. Kami berkomitmen memberikan produk berkualitas
+      dengan proses transaksi yang aman dan cepat.
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================
+     TOMBOL WHATSAPP MENGAMBANG
+========================================================= -->
+<a id="whatsappFloat" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Hubungi via WhatsApp">
+  💬
+</a>
+
+<!-- =========================================================
+     SIDEBAR KERANJANG
+========================================================= -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Keranjang Belanja</h3>
+    <button id="closeCartBtn" class="close-btn" aria-label="Tutup">&times;</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty" id="cartEmptyMsg">Keranjang masih kosong.</p>
+  </div>
+
+  <div class="cart-summary">
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">Rp0</span>
+    </div>
+    <div class="summary-row">
+      <span>Fee/Pajak 10%</span>
+      <span id="cartFee">Rp0</span>
+    </div>
+    <div class="summary-row summary-total">
+      <span>Total Pembayaran</span>
+      <span id="cartTotal">Rp0</span>
+    </div>
+    <button id="checkoutBtn" class="btn btn-primary btn-full">Checkout</button>
+  </div>
+</aside>
+
+<!-- =========================================================
+     MODAL CHECKOUT
+========================================================= -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Checkout</h3>
+      <button id="closeCheckoutBtn" class="close-btn" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <h4>Detail Pesanan</h4>
+      <table class="order-table">
+        <thead>
+          <tr><th>Produk</th><th>Harga</th></tr>
+        </thead>
+        <tbody id="checkoutItemsBody"></tbody>
+      </table>
+
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">Rp0</span></div>
+        <div class="summary-row"><span>Fee/Pajak 10%</span><span id="checkoutFee">Rp0</span></div>
+        <div class="summary-row summary-total"><span>Total Pembayaran</span><span id="checkoutTotal">Rp0</span></div>
+      </div>
+
+      <h4>Data Pelanggan</h4>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="custName">Nama Lengkap</label>
+          <input type="text" id="custName" required placeholder="Masukkan nama lengkap">
+          <span class="error-msg" id="errName"></span>
+        </div>
+        <div class="form-group">
+          <label for="custWa">Nomor WhatsApp</label>
+          <input type="tel" id="custWa" required placeholder="Contoh: 081234567890">
+          <span class="error-msg" id="errWa"></span>
+        </div>
+        <div class="form-group">
+          <label for="custEmail">Email</label>
+          <input type="email" id="custEmail" required placeholder="Contoh: nama@email.com">
+          <span class="error-msg" id="errEmail"></span>
+        </div>
+        <div class="form-group">
+          <label for="custNotes">Catatan Pesanan (opsional)</label>
+          <textarea id="custNotes" rows="3" placeholder="Tulis catatan tambahan jika ada"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="payBtn">Bayar Sekarang</button>
+        <p class="checkout-note" id="checkoutStatusMsg"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <h3 class="footer-logo">WARPER OFFICIAL</h3>
+      <p>Pusat Produk Hobi, Mainan, Koleksi & Voucher Game</p>
+    </div>
+    <nav class="footer-menu">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#voucher">Voucher Game</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#" id="footerContactLink">Kontak</a>
+    </nav>
+  </div>
+  <p class="footer-copy">© 2026 WARPER OFFICIAL</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
